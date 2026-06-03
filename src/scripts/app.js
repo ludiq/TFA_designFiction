@@ -161,7 +161,8 @@ if(accueil){
     const cartes = document.querySelectorAll('.objet__carte');
 
     cartes.forEach(function(carte) {
-        carte.addEventListener('click', function() {
+        carte.addEventListener('click', function(event) {
+            event.stopPropagation(); // Évite que le clic ne se propage au conteneur parent (ce qui fermerait ou scrollboxerait la boîte)
             carte.classList.toggle('--flipped');
         });
     });
